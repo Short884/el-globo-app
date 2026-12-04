@@ -53,8 +53,8 @@ El sistema completo está formado por tres proyectos que trabajan sobre la misma
 
 | Proyecto | Descripción | Repositorio |
 |---|---|---|
-| 🖥️ **Backend** | API REST con NestJS, TypeORM, MySQL, JWT y control de acceso por roles | [el-globo-backend](https://github.com/tu-usuario/el-globo-backend) |
-| 🌐 **Frontend web** | Panel de administración con React y Vite | [el-globo-frontend](https://github.com/tu-usuario/el-globo-frontend) |
+| 🖥️ **Backend** | API REST con NestJS, TypeORM, MySQL, JWT y control de acceso por roles | [el-globo-backend](https://github.com/Short884/el-globo-backend) |
+| 🌐 **Frontend web** | Panel de administración con React y Vite | [el-globo-frontend](https://github.com/santiago1cainelli/practica-profesionalizante-etapa-4) |
 | 📱 **App móvil** | Este repositorio, con React Native y Expo | — |
 
 > Cobradores y administradores siguen trabajando desde el panel web. La app está pensada para invitados, socios e instructores.
@@ -400,7 +400,7 @@ Tu usuario no tiene permiso para esa acción. Revisá la tabla de [qué ve cada 
 
 Proyecto académico desarrollado en el marco de **Práctica Profesionalizante II** — Instituto Superior de Computación Administrativa (**ISCA 4014**), Rosario, Santa Fe, Argentina.
 
-Autores: Caccia, Cainelli, Lapenta, Olmos.
+Autores: Caccia, Cainelli, Lapenta.
 
 <div align="center">
 
