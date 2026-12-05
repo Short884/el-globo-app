@@ -416,7 +416,7 @@ Tu usuario no tiene permiso para esa acción. Revisá la tabla de [qué ve cada 
 
 ## 🎓 Créditos
 
-Proyecto académico desarrollado en el marco de **Práctica Profesionalizante II** — Instituto Superior de Computación Administrativa (**ISCA 4014**), Rosario, Santa Fe, Argentina.
+Proyecto académico desarrollado en el marco de **Práctica Profesionalizante II** — Instituto Superior de Computación Administrativa (**ISCA 4014**), San Lorenzo, Santa Fe, Argentina.
 
 Autores: Caccia, Cainelli, Lapenta.
 
