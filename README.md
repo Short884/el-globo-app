@@ -66,7 +66,8 @@ El sistema completo está formado por tres proyectos que trabajan sobre la misma
 - 🪪 **Carnet digital** del socio, con su categoría y su estado.
 - 💳 **Estado de cuenta** con el saldo pendiente y el historial de cupones, y **comprobante** de cada uno para compartir.
 - 🏋️ **Inscripción y baja de actividades** con aviso del costo que se suma al cupón mensual.
-- 🔐 **Casillero y grupo familiar** del socio a la vista.
+- 🔒 **Casilleros**: grilla con los libres y ocupados, alquiler y liberación del propio casillero, con las mismas reglas del club.
+- 👨‍👩‍👧 **Grupo familiar** del socio a la vista.
 - ✅ **Toma de asistencia** para instructores: lista de inscriptos, marcado de presentes y guardado en un solo paso.
 - 🔐 **Inicio de sesión real** contra la API, con la sesión guardada en el almacenamiento cifrado del dispositivo (`expo-secure-store`).
 - 🛡️ **Navegación según el rol**: cada perfil entra a su propio conjunto de pantallas.
@@ -117,7 +118,7 @@ assets/                         # Ícono, splash e imágenes
     ├── screens/                # Una pantalla por archivo
     │   ├── HomeScreen.tsx · ActividadesScreen.tsx · SolicitudScreen.tsx
     │   ├── LoginScreen.tsx · ContactoScreen.tsx
-    │   ├── SocioHomeScreen.tsx · CuentaScreen.tsx · CuponDetalleScreen.tsx · PerfilScreen.tsx
+    │   ├── SocioHomeScreen.tsx · CuentaScreen.tsx · CuponDetalleScreen.tsx · CasillerosScreen.tsx · PerfilScreen.tsx
     │   └── InstructorClasesScreen.tsx · AsistenciaScreen.tsx · InstructorPerfilScreen.tsx
     │
     ├── components/             # Piezas reutilizables
@@ -254,7 +255,7 @@ La app abre en la pestaña que corresponde a cada perfil. Mirá [Qué ve cada pe
 | Perfil | Pestañas | Qué puede hacer |
 |---|---|---|
 | **Invitado** | Inicio · Actividades · Asociarme · Ingresar | Ver cuotas y actividades, enviar la solicitud de asociación, consultar el contacto del club |
-| **Socio** | Mi club · Actividades · Mis cupones · Mi perfil | Ver su carnet y estado de cuenta, compartir comprobantes, inscribirse o darse de baja de actividades, ver casillero y grupo familiar, editar su contacto, cambiar la contraseña, solicitar su baja |
+| **Socio** | Mi club · Actividades · Mis cupones · Casillero · Mi perfil | Ver su carnet y estado de cuenta, compartir comprobantes, inscribirse o darse de baja de actividades, alquilar o liberar su casillero, ver su grupo familiar, editar su contacto, cambiar la contraseña, solicitar su baja |
 | **Instructor** | Mis clases · Actividades · Mi perfil | Ver sus clases con los inscriptos, tomar asistencia, cambiar la contraseña |
 | **Cobrador / Administrador** | — | Reciben un aviso: su trabajo se hace desde el panel web |
 
@@ -313,6 +314,17 @@ La app muestra las reglas del club tal como las aplica el sistema:
 | `POST` | `/inscripciones` | Inscribirse en una actividad |
 | `DELETE` | `/inscripciones/socio/:socioId/actividad/:actividadId` | Darse de baja de una actividad |
 | `PUT` | `/inscripciones/actividad/:id/asistencias` | Guardar la asistencia de una clase |
+
+</details>
+
+<details>
+
+<summary><strong>🔒 Casilleros</strong></summary>
+
+| Método | Ruta | Uso en la app |
+|---|---|---|
+| `GET` | `/casilleros` | Grilla de casilleros: la app solo conserva cuáles están libres y cuál es el del socio |
+| `PATCH` | `/casilleros/:id` | Alquilar (con `socioId` propio) o liberar (con `socioId: null`) el casillero |
 
 </details>
 
@@ -386,6 +398,12 @@ El token JWT dura 8 horas con la configuración por defecto del backend. Ingres�
 <summary><strong>No puedo inscribirme en una actividad</strong></summary>
 
 Puede ser por alguno de estos motivos: tu cuenta está suspendida por mora, la solicitud todavía está en revisión o la actividad llegó a su cupo máximo. La app te lo indica en pantalla.
+</details>
+
+<details>
+<summary><strong>No puedo alquilar un casillero</strong></summary>
+
+Puede ser porque tu cuenta no está activa (solicitud en revisión o suspendida por mora), porque ya tenés un casillero (solo se permite uno por socio) o porque el que elegiste se ocupó mientras mirabas la grilla. Tirá hacia abajo para actualizarla.
 </details>
 
 <details>
