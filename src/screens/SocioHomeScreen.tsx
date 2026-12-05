@@ -116,8 +116,15 @@ export function SocioHomeScreen() {
             </View>
           </View>
         ) : (
-          <Text style={styles.vacio}>No tenés un casillero alquilado. Podés pedirlo en la sede del club.</Text>
+          <Text style={styles.vacio}>No tenés un casillero alquilado. Podés elegir uno libre desde la app.</Text>
         )}
+        <Button
+          titulo={socio.casillero ? 'Administrar mi casillero' : 'Ver casilleros disponibles'}
+          variante="fantasma"
+          icono="lock-closed-outline"
+          onPress={() => navigation.navigate('Casilleros')}
+          style={styles.casilleroBtn}
+        />
       </Card>
 
       {/* Grupo familiar */}
@@ -155,6 +162,7 @@ const styles = StyleSheet.create({
   alDiaDetalle: { fontSize: 13, color: colors.emeraldDark, marginTop: 1 },
   vacio: { fontSize: 14, color: colors.slate600, lineHeight: 20 },
   vacioBtn: { marginTop: spacing.md },
+  casilleroBtn: { marginTop: spacing.md },
   actividad: { flexDirection: 'row', alignItems: 'center', paddingVertical: spacing.md },
   actividadBorde: { borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.slate200 },
   actividadInfo: { flex: 1, paddingRight: spacing.md },

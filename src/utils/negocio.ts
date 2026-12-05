@@ -6,6 +6,11 @@ export function puedeInscribirse(estado?: EstadoSocio | null): boolean {
   return estado === 'ACTIVO';
 }
 
+/** Para alquilar un casillero el socio tiene que estar activo (no pendiente, suspendido ni de baja). */
+export function puedeAlquilarCasillero(estado?: EstadoSocio | null): boolean {
+  return estado === 'ACTIVO';
+}
+
 export function periodoSiguiente(periodo: string): string {
   const [y, m] = periodo.split('-').map(Number);
   const mes = m === 12 ? 1 : m + 1;

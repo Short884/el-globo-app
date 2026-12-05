@@ -10,6 +10,8 @@ import type {
   Socio,
 } from '../types';
 import type { Precios } from '../config/club';
+import type { CasilleroDisponible } from '../types';
+import { hoyIso, toNum } from '../utils/format';
 
 export const authApi = {
   login: async (email: string, password: string) =>
@@ -54,4 +56,48 @@ export const cuponesApi = {
 export const configApi = {
   /** Endpoint público opcional: si el backend no lo tiene, la app usa los valores de referencia. */
   precios: async () => (await api.get<Partial<Record<keyof Precios, number | string>>>('/configuracion/publica')).data,
+};
+
+interface FilaCasillero {
+  id: number;
+  numero: number;
+  costoMensual: number | string;
+  socioId?: { id: number } | null;
+}
+
+export const casillerosApi = {
+  /**
+   * El backend devuelve, por cada casillero ocupado, el socio completo. Acá se reduce a
+   * "libre / ocupado / mío" para que esos datos personales no lleguen nunca a las pantallas.
+   */
+  listar: async (miSocioId: number): Promise<CasilleroDisponible[]> => {
+    const filas = (await api.get<FilaCasillero[]>('/casilleros')).data;
+    return filas.map((f) => ({
+      id: f.id,
+      numero: f.numero,
+      costoMensual: toNum(f.costoMensual),
+      ocupado: !!f.socioId,
+      esMio: !!f.socioId && f.socioId.id === miSocioId,
+    }));
+  },
+  /** Alquila el casillero a nombre del propio socio (el backend rechaza cualquier otro id). */
+  alquilar: async (casillero: CasilleroDisponible, socioId: number) =>
+    (
+      await api.patch(`/casilleros/${casillero.id}`, {
+        numero: casillero.numero,
+        socioId,
+        fechaAlquiler: hoyIso(),
+        costoMensual: casillero.costoMensual,
+      })
+    ).data,
+  /** Libera el casillero del socio (el backend verifica que sea suyo). */
+  liberar: async (casillero: CasilleroDisponible) =>
+    (
+      await api.patch(`/casilleros/${casillero.id}`, {
+        numero: casillero.numero,
+        socioId: null,
+        fechaAlquiler: null,
+        costoMensual: casillero.costoMensual,
+      })
+    ).data,
 };

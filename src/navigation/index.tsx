@@ -17,6 +17,7 @@ import { ContactoScreen } from '../screens/ContactoScreen';
 import { SocioHomeScreen } from '../screens/SocioHomeScreen';
 import { CuentaScreen } from '../screens/CuentaScreen';
 import { CuponDetalleScreen } from '../screens/CuponDetalleScreen';
+import { CasillerosScreen } from '../screens/CasillerosScreen';
 import { PerfilScreen } from '../screens/PerfilScreen';
 import { InstructorClasesScreen } from '../screens/InstructorClasesScreen';
 import { AsistenciaScreen } from '../screens/AsistenciaScreen';
@@ -121,6 +122,7 @@ function SocioTabs() {
       />
       <SocioTab.Screen name="Deportes" component={ActividadesScreen} options={{ title: 'Actividades', tabBarIcon: icono('barbell-outline', 'barbell') }} />
       <SocioTab.Screen name="Cuenta" component={CuentaScreen} options={{ title: 'Mis cupones', tabBarIcon: icono('card-outline', 'card') }} />
+      <SocioTab.Screen name="Casilleros" component={CasillerosScreen} options={{ title: 'Mi casillero', tabBarLabel: 'Casillero', tabBarIcon: icono('lock-closed-outline', 'lock-closed') }} />
       <SocioTab.Screen name="Perfil" component={PerfilScreen} options={{ title: 'Mi perfil', tabBarIcon: icono('person-circle-outline', 'person-circle') }} />
     </SocioTab.Navigator>
   );

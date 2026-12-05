@@ -154,3 +154,12 @@ export interface AsistenciaItem {
   inscripcionId: number;
   asistencia: 0 | 1;
 }
+
+/** Vista mínima de un casillero para el socio: nunca incluye los datos de quien lo ocupa. */
+export interface CasilleroDisponible {
+  id: number;
+  numero: number;
+  costoMensual: number;
+  ocupado: boolean;
+  esMio: boolean;
+}

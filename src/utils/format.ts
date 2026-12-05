@@ -144,3 +144,9 @@ export function hoy(): string {
   const d = new Date();
   return `${dos(d.getDate())}/${dos(d.getMonth() + 1)}/${d.getFullYear()}`;
 }
+
+/** Fecha de hoy (hora local) como AAAA-MM-DD, el formato que espera la API. */
+export function hoyIso(): string {
+  const d = new Date();
+  return `${d.getFullYear()}-${dos(d.getMonth() + 1)}-${dos(d.getDate())}`;
+}
